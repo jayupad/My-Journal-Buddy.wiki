@@ -1,6 +1,6 @@
 # Authentication
-
-## Register ```/api/auth/register/``` [POST] 
+## Register
+[POST] ```/api/auth/register/``` \
 Example JSON payload:
 ```
 {
@@ -11,7 +11,8 @@ Example JSON payload:
 ```
 Returns <>
 
-## Login ```/api/auth/login/"``` [POST]
+## Login
+[POST] ```/api/auth/login/``` \
 ```
 {
     "username" : "user",
@@ -20,17 +21,21 @@ Returns <>
 ```
 Returns <>
 
-## Logout ```/api/auth/logout``` [DELETE]
+## Logout 
+[DELETE] ```/api/auth/logout``` \
 **Requires Access Token**\
 Returns <>
 
-## Refresh ```/api/auth/refresh``` [POST]
+## Refresh 
+[POST] ```/api/auth/refresh``` \
 **Requires Refresh Token**\
 Returns <>
 
-# Entries
+***
 
-## Create Entry ```/api/entries/``` [POST]
+# Entries
+## Create Entry 
+[POST] ```/api/entries/``` \
 **Requires Fresh Access Token**
 ```
 {
@@ -41,7 +46,8 @@ Returns <>
 ```
 Returns <>
 
-## Edit Entry ```/api/entries/``` [PUT]
+## Edit Entry 
+[PUT] ```/api/entries/``` \
 **Requires Fresh Access Token**
 ```
 {
@@ -53,23 +59,28 @@ Returns <>
 ```
 Returns <>
 
-## Get Entries ```/api/entries/``` [GET]
+## Get Entries 
+[GET] ```/api/entries/``` \
 **Requires Access Token**
 Returns <>
 
-## Delete Entry ```/api/entries/<id>``` [DELETE]
+## Delete Entry 
+[DELETE] ```/api/entries/<id>``` \
 **Requires Fresh Access Token**
-_id will be the entry id_
+_id will be the entry id_ \
 Returns <>
 
-## Get Entry by Date ```/api/entries/<date>``` [GET]
+## Get Entry by Date 
+[GET] ```/api/entries/<date>``` \
 **Requires Access Token**
-_date will be in the format of YYYY-MM-DD_
+_date will be in the format of YYYY-MM-DD_ \
 Returns <>
+
+***
 
 # Search
-
-## Get Entry by Date Range ```/api/search/``` [GET]
+## Get Entry by Date Range
+[GET] ```/api/search/``` \
 **Requires Access Token**
 ```
 {
