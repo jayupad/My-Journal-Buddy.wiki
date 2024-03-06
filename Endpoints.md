@@ -1,5 +1,4 @@
-
-# Objects JSON Representation
+# Objects JSON Definitions
 ## User
 Field | Type 
 --- | --- 
