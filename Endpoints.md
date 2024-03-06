@@ -1,21 +1,25 @@
 # Objects json Representation
 User
 ```
-{"id": int,
+{
+"id": int,
 "username": String,
 "password": String,
-"email": String}
+"email": String
+}
 ```
 Entry
 ```
-{"id": int,
+{
+"id": int,
 "owner_id": String,
 "favorited": bool,
 "title": String,
 "body": String, 
 "datetime": datetime,
 "mood": int,
-"lock": bool}
+"lock": bool
+}
 ```
 
 # Authentication
