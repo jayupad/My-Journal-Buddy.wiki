@@ -25,7 +25,7 @@
 # Authentication
 ## Register
 ```POST``` ```/api/auth/register/``` \
-Example JSON payload:
+#### Example JSON payload:
 ```
 {
     "username" : "user",
@@ -33,7 +33,7 @@ Example JSON payload:
     "email" : "user@example.com"
 }
 ```
-Returns <>
+
 
 ## Login
 ```POST``` ```/api/auth/login/```
