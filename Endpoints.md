@@ -25,13 +25,20 @@
 # Authentication
 ## Register
 ```POST``` ```/api/auth/register/``` \
-#### Example JSON payload:
+Example JSON payload:
 ```
 {
     "username" : "user",
     "password" : "changeme",
     "email" : "user@example.com"
 }
+```
+Errors
+```
+    "msg": "Account or email already exists!"
+    "msg": "Invalid email address!"
+    "msg": "Username must contain only characters and numbers!"
+    "msg": "Please fill out the form!"
 ```
 
 
