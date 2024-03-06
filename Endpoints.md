@@ -33,7 +33,7 @@ Example JSON payload:
     "email" : "user@example.com"
 }
 ```
-Errors
+Responses
 ```
     "msg": "Account or email already exists!"
     "msg": "Invalid email address!"
