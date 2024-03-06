@@ -1,4 +1,4 @@
-# Objects json Representation
+# Objects JSON Representation
 User
 ```
 {
@@ -16,7 +16,7 @@ Entry
     "favorited": bool,
     "title": String,
     "body": String, 
-    "datetime": datetime,
+    "datetime": Datetime,
     "mood": int,
     "lock": bool
 }
