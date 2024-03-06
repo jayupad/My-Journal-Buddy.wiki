@@ -64,7 +64,7 @@ Returns <>
     "favorite" : true
 }
 ```
-Returns <>
+Returns msg
 
 ## Edit Entry 
 ```PUT``` ```/api/entries/``` \
@@ -81,20 +81,20 @@ Returns <>
 
 ## Get Entries 
 ```GET``` ```/api/entries/``` \
-**Requires Access Token**
+**Requires Access Token** \
 Returns list of Entries
 
 ## Delete Entry 
 ```DELETE``` ```/api/entries/<id>``` \
 **Requires Fresh Access Token**
 _id will be the entry id_ \
-Returns <>
+Returns msg
 
 ## Get Entry by Date 
 ```GET``` ```/api/entries/<date>``` \
 **Requires Access Token**
 _date will be in the format of YYYY-MM-DD_ \
-Returns <>
+Returns Entry on success, otherwise msg
 
 ***
 
@@ -108,4 +108,4 @@ Returns <>
     "end_date" : "YYYY-MM-DD"
 }
 ```
-Returns <>
+Returns list of Entries
