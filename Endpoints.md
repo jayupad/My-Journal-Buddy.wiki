@@ -1,3 +1,23 @@
+# Objects json representation
+User
+```
+{"id": int,
+"username": String,
+"password": String,
+"email": String}
+```
+Entry
+```
+{"id": int,
+"owner_id": String,
+"favorited": bool,
+"title": String,
+"body": String, 
+"datetime": datetime,
+"mood": int,
+"lock": bool}
+```
+
 # Authentication
 ## Register
 ```POST``` ```/api/auth/register/``` \
@@ -62,7 +82,7 @@ Returns <>
 ## Get Entries 
 ```GET``` ```/api/entries/``` \
 **Requires Access Token**
-Returns <>
+Returns list of Entries
 
 ## Delete Entry 
 ```DELETE``` ```/api/entries/<id>``` \
