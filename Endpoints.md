@@ -1,4 +1,4 @@
-# Objects json representation
+# Objects json Representation
 User
 ```
 {"id": int,
