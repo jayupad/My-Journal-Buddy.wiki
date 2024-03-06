@@ -12,7 +12,7 @@ Example JSON payload:
 Returns <>
 
 ## Login
-```POST``` ```/api/auth/login/``` \
+```POST``` ```/api/auth/login/```
 ```
 {
     "username" : "user",
