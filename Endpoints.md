@@ -11,14 +11,14 @@ User
 Entry
 ```
 {
-"id": int,
-"owner_id": String,
-"favorited": bool,
-"title": String,
-"body": String, 
-"datetime": datetime,
-"mood": int,
-"lock": bool
+    "id": int,
+    "owner_id": String,
+    "favorited": bool,
+    "title": String,
+    "body": String, 
+    "datetime": datetime,
+    "mood": int,
+    "lock": bool
 }
 ```
 
