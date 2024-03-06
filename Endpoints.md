@@ -1,31 +1,36 @@
+
 # Objects JSON Representation
 ## User
-```
-{
-    "id": int,
-    "username": String,
-    "password": String,
-    "email": String
-}
-```
+Field | Type 
+--- | --- 
+id | int
+username | str
+password | str
+email | str
 ## Entry
-```
-{
-    "id": int,
-    "owner_id": String,
-    "favorited": bool,
-    "title": String,
-    "body": String, 
-    "datetime": Datetime,
-    "mood": int,
-    "lock": bool
-}
-```
+Field | Type 
+--- | --- 
+id | int
+owner_id | int
+favorited | bool
+title | str
+body | str
+datetime | DateTime
+mood | int
+lock | bool
 
 # Authentication
-## Register
-```POST``` ```/api/auth/register/``` \
-Example JSON payload:
+## Register 
+```POST``` ```/api/auth/register/``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Body | username | str | yes
+Body | password | str  | yes
+Body | email | str  | yes
+
+**Example JSON Body:**
 ```
 {
     "username" : "user",
@@ -33,41 +38,123 @@ Example JSON payload:
     "email" : "user@example.com"
 }
 ```
-Responses
+\
+**Example Success Response**
 ```
-    "msg": "Account or email already exists!"
-    "msg": "Invalid email address!"
-    "msg": "Username must contain only characters and numbers!"
-    "msg": "Please fill out the form!"
+{
+    "msg": "You have successfully registered"
+}
 ```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | --- 
+400 | Bad Request | Account or email already exists!
+400 | Bad Request | Invalid email address!
+400 | Bad Request | Username must contain only characters and numbers!
+400 | Bad Request | Please fill out the form!
 
 
 ## Login
 ```POST``` ```/api/auth/login/```
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Body | username | str | yes
+Body | password | str  | yes
+
+**Example JSON Body:**
 ```
 {
     "username" : "user",
     "password" : "changeme"
 }
 ```
-Returns <>
+\
+**Success Response**
+```
+{
+    "access_token": "ACCESS_TOKEN_HERE",
+    "refresh_token": "REFRESH_TOKEN_HERE"
+}
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Incorrect username/password
 
 ## Logout 
-```DELETE``` ```/api/auth/logout``` \
-**Requires Access Token**\
-Returns <>
+```DELETE``` ```/api/auth/logout``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Header | Authorization - Access or Refresh Token | str | yes
+
+**Example Header:**
+```
+{
+    "Authorization" : "Bearer <ACCESS_TOKEN | REFRESH_TOKEN>"
+}
+```
+\
+**Success Response**
+```
+{
+    "msg": "(Access | Refresh) Token successfully revoked"
+}
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Token has expired
 
 ## Refresh 
-```POST``` ```/api/auth/refresh``` \
-**Requires Refresh Token**\
-Returns <>
+```POST``` ```/api/auth/refresh``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Header | Authorization - Refresh Token | str | yes
+
+**Example Header:**
+```
+{
+    "Authorization" : "Bearer <REFRESH_TOKEN>"
+}
+```
+\
+**Success Response**
+```
+{
+    "access_token": "ACCESS_TOKEN_HERE",
+    "refresh_token": "REFRESH_TOKEN_HERE"
+}
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Token has expired
 
 ***
 
 # Entries
 ## Create Entry 
-```POST``` ```/api/entries/``` \
-**Requires Fresh Access Token**
+```POST``` ```/api/entries/``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Header | Authorization - Fresh Access Token | str | yes
+Body | title | str | yes
+Body | body | str | yes
+Body | favorite | bool | no
+
+**Example JSON Body:**
 ```
 {
     "title" : "My First Entry",
@@ -75,11 +162,33 @@ Returns <>
     "favorite" : true
 }
 ```
-Returns msg
+\
+**Success Response**
+```
+{
+    "msg": "Entry creation successful"
+}
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Token has expired
+400 | Bad Request | Entry for today already exists
 
 ## Edit Entry 
-```PUT``` ```/api/entries/``` \
-**Requires Fresh Access Token**
+```PUT``` ```/api/entries/``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Header | Authorization - Fresh Access Token | str | yes
+Body | title | str | yes
+Body | body | str | yes
+Body | favorite | bool | no
+Body | lock | bool | no
+
+**Example JSON Body:**
 ```
 {
     "title" : "My Updated First Entry",
@@ -88,35 +197,148 @@ Returns msg
     "lock" : true
 }
 ```
-Returns <>
+\
+**Success Response**
+```
+{
+    "msg": "Entry successfully edited"
+}
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Token has expired
+403 | Forbidden | You have already locked this entry
+401 | Unauthorized | Unauthorized access!
+404 | Not Found | Entry does not exist!
 
 ## Get Entries 
-```GET``` ```/api/entries/``` \
-**Requires Access Token** \
-Returns list of Entries
+```GET``` ```/api/entries/``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Header | Authorization - Access Token | str | yes
+
+**Example Header:**
+```
+{
+    "Authorization" : "Bearer <ACCESS_TOKEN>"
+}
+```
+\
+**Success Response**
+```
+[
+    {"id": 1, "owner_id": 1, "favorite": true, "title": "test1", "body": "hello", "datetime": "2024-01-01 00:00:00", "mood": -1, "lock": false},
+    {"id": 1, "owner_id": 1, "favorite": true, "title": "test2", "body": "hello", "datetime": "2024-01-02 00:00:00", "mood": -1, "lock": false},
+    {"id": 1, "owner_id": 1, "favorite": true, "title": "test3", "body": "hello", "datetime": "2024-01-03 00:00:00", "mood": -1, "lock": false}
+]
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Token has expired
 
 ## Delete Entry 
-```DELETE``` ```/api/entries/<id>``` \
-**Requires Fresh Access Token**
-_id will be the entry id_ \
-Returns msg
+```DELETE``` ```/api/entries/<id>``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Header | Authorization - Fresh Access Token | str | yes
+Query | Entry ID | int | yes
+
+**Example Header:**
+```
+{
+    "Authorization" : "Bearer <ACCESS_TOKEN>"
+}
+```
+\
+**Success Response**
+```
+{
+    "msg": "Entry successfully deleted"
+}
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Token has expired
+401 | Unauthorized | Unauthorized access!
+404 | Not Found | Entry does not exist!
 
 ## Get Entry by Date 
-```GET``` ```/api/entries/<date>``` \
-**Requires Access Token**
-_date will be in the format of YYYY-MM-DD_ \
-Returns Entry on success, otherwise msg
+```GET``` ```/api/entries/<date>``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Header | Authorization - Access Token | str | yes
+Query | Date in format YYYY-MM-DD | str | yes
+
+**Example Header:**
+```
+{
+    "Authorization" : "Bearer <ACCESS_TOKEN>"
+}
+```
+\
+**Success Response**
+```
+{
+    "id": 1, 
+    "owner_id": 1, 
+    "favorite": true, 
+    "title": "test", 
+    "body": "hello", 
+    "datetime": "2024-01-01 00:00:00", 
+    "mood": -1, 
+    "lock": false
+}
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Token has expired
+404 | Not Found | Entry does not exist!
 
 ***
 
 # Search
 ## Get Entry by Date Range
-```GET``` ```/api/search/``` \
-**Requires Access Token**
+```GET``` ```/api/search/``` 
+
+**Parameters**
+Location | Key or Description | Type | Required
+--- | --- | --- | ---
+Header | Authorization - Access Token | str | yes
+Body | start_date in YYYY-MM-DD | str | yes
+Body | end_date in YYYY-MM-DD | str | yes
+
+**Example JSON Body:**
 ```
 {
-    "start_date" : "YYYY-MM-DD",
-    "end_date" : "YYYY-MM-DD"
+    "start_date" : "2024-01-01",
+    "end_date" : "2024-01-04"
 }
 ```
-Returns list of Entries
+\
+**Success Response**
+```
+[
+    {"id": 1, "owner_id": 1, "favorite": true, "title": "test1", "body": "hello", "datetime": "2024-01-01 00:00:00", "mood": -1, "lock": false},
+    {"id": 1, "owner_id": 1, "favorite": true, "title": "test2", "body": "hello", "datetime": "2024-01-02 00:00:00", "mood": -1, "lock": false},
+    {"id": 1, "owner_id": 1, "favorite": true, "title": "test3", "body": "hello", "datetime": "2024-01-03 00:00:00", "mood": -1, "lock": false}
+]
+```
+\
+**Error Responses**
+HTTP Code | Verbose Code | Description
+--- | --- | ---
+401 | Unauthorized | Token has expired
