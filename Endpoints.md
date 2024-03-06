@@ -1,5 +1,5 @@
 # Objects JSON Representation
-User
+## User
 ```
 {
     "id": int,
@@ -8,7 +8,7 @@ User
     "email": String
 }
 ```
-Entry
+## Entry
 ```
 {
     "id": int,
