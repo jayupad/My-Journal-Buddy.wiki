@@ -2,10 +2,10 @@
 User
 ```
 {
-"id": int,
-"username": String,
-"password": String,
-"email": String
+    "id": int,
+    "username": String,
+    "password": String,
+    "email": String
 }
 ```
 Entry
