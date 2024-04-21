@@ -200,7 +200,14 @@ Body | lock | bool | no
 **Success Response**
 ```
 {
-    "msg": "Entry successfully edited"
+    "msg": "Entry successfully edited",
+    "mood": -10
+}
+```
+```
+{
+    "msg": "Entry successfully edited",
+    "mood": 1
 }
 ```
 \
