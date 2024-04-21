@@ -198,6 +198,7 @@ Body | lock | bool | no
 ```
 \
 **Success Response**
+\
 Here, -10 indicates that the entry was not locked. Otherwise, the mood prediction is returned.
 ```
 {
